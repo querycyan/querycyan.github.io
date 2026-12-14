@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yujie Pu · 浦钰杰</title>
+  <meta name="description" content="Yujie Pu (浦钰杰) — Undergraduate in Mathematics at Xi'an Jiaotong University." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="#home" class="brand" data-tab-link="home">
+        <span data-lang="en">Yujie Pu</span>
+        <span data-lang="zh">浦钰杰</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#home" class="nav-link is-active" data-tab-link="home">
+          <span data-lang="en">About</span>
+          <span data-lang="zh">主页</span>
+        </a>
+        <a href="#misc" class="nav-link" data-tab-link="misc">
+          <span data-lang="en">Misc</span>
+          <span data-lang="zh">闲作</span>
+        </a>
+        <span class="nav-divider" aria-hidden="true">/</span>
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">
+          <span data-lang="en">中文</span>
+          <span data-lang="zh">EN</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: ABOUT / HOME -->
+    <main id="tab-home" class="tab-panel is-active">
+      <section class="profile">
+        <h1 class="name">
+          <span data-lang="en">Yujie Pu <span class="name-secondary">浦钰杰</span></span>
+          <span data-lang="zh">浦钰杰 <span class="name-secondary">Yujie Pu</span></span>
+        </h1>
+        <p class="affiliation">
+          <span data-lang="en">Mathematics Experimental Class · Xi'an Jiaotong University</span>
+          <span data-lang="zh">西安交通大学 · 数学与统计学院 · 数学试验班</span>
+        </p>
+
+        <div class="bio">
+          <p data-lang="en">
+            I am an undergraduate in Mathematics and Applied Mathematics at Xi'an Jiaotong University (entered via the Youth Program). I am interested in the theoretical and empirical foundations of deep learning—in particular, how training data structure shapes the boundary between memorization and abstraction in controlled Transformer settings.
+          </p>
+          <p data-lang="en">
+            Outside machine learning, I enjoy geometry and discrete dynamical systems.
+          </p>
+
+          <p data-lang="zh">
+            我是西安交通大学数学试验班本科生（少年班入学）。目前主要关注深度学习的机制与理论基础，对训练数据的结构如何影响模型在「记忆事实」与「抽象规则」之间的表现特别感兴趣。
+          </p>
+          <p data-lang="zh">
+            机器学习之外，我也喜欢几何与离散动力系统。
+          </p>
+        </div>
+
+        <div class="links">
+          <a href="mailto:puyj2223210424@stu.xjtu.edu.cn">Email</a>
+          <span class="dot">·</span>
+          <a href="https://github.com/querycyan" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <!-- 准备好公开版简历 PDF 后，放到 assets/cv.pdf 并取消下方注释即可 -->
+          <!-- <span class="dot">·</span>
+          <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a> -->
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          <span data-lang="en">Selected Work</span>
+          <span data-lang="zh">部分工作</span>
+        </h2>
+
+        <div class="work-list">
+          <!-- Work 1 -->
+          <article class="work-item">
+            <div class="work-header">
+              <h3 class="work-title">
+                <a href="https://github.com/querycyan/adaptive-repetition" target="_blank" rel="noopener noreferrer">
+                  <span data-lang="en">Not All Repetition Is Equal</span>
+                  <span data-lang="zh">事实与规则的相反重复效应及在线自适应采样</span>
+                </a>
+              </h3>
+              <span class="work-date">2026.12</span>
+            </div>
+            <p class="work-meta">
+              <span data-lang="en">Independent Research · Controlled synthetic Transformer study</span>
+              <span data-lang="zh">独立研究 · Not All Repetition Is Equal</span>
+            </p>
+            <p class="work-desc" data-lang="en">
+              We study how example repetition affects factual memorization versus rule generalization across 800K and 3M Transformers in a controlled setting with Zipfian facts, bijective rules, and two-step compositions. Deduplicating and balancing rules while preserving natural fact frequencies more than doubles compositional transfer accuracy without hurting calibration, with a non-monotonic trade-off in compositional data share; flattening fact frequencies instead causes a drop of over 20 percentage points at 800K and unseen-entity overconfidence at 3M that persists even after 4× longer training under uniform soft deduplication. A label-free online sampler driven by small held-out probes learns separate schedules automatically, gains 10 percentage points over frequency-based soft deduplication at 3M with better calibration, and separates true rules from identical-histogram random lookup tables with zero overlap.
+            </p>
+            <p class="work-desc" data-lang="zh">
+              在包含 Zipf 事实、双射规则与两步组合的受控环境中，跨 800K / 3M 两种规模 Transformer 考察域内样本重复对事实记忆与规则泛化的不同影响。实验表明，仅对规则去重均衡并保留自然事实频次，能在不损伤校准的前提下使组合迁移准确率翻倍以上，且适度提高组合占比有助迁移、过高则会挤占事实记忆；反之，压平事实频次在 800K 上会造成超 20 个百分点的精度滑坡，在 3M 上则转化为对未见实体的过度自信，均匀软去重下的这一校准缺口在延长训练 4 倍后仍未消失。基于此，设计了依靠少量留出探针的无标签在线重加权采样器，在 3M 上较频次软去重提升 10 个百分点准确率并显著改善校准，并在将半数规则替换为同频次随机查表的对抗测试中零重叠区分出真实规则与随机表。
+            </p>
+            <div class="work-links">
+              <a href="https://github.com/querycyan/adaptive-repetition/blob/main/paper/main.pdf" target="_blank" rel="noopener noreferrer">
+                <span data-lang="en">Technical Note (PDF)</span>
+                <span data-lang="zh">技术报告 (PDF)</span>
+              </a>
+              <span class="dot">·</span>
+              <a href="https://github.com/querycyan/adaptive-repetition" target="_blank" rel="noopener noreferrer">
+                <span data-lang="en">Code</span>
+                <span data-lang="zh">开源代码</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Work 2 -->
+          <article class="work-item">
+            <div class="work-header">
+              <h3 class="work-title">
+                <span data-lang="en">Point Counts and Correspondences on Curves over Finite Fields</span>
+                <span data-lang="zh">有限域曲线的点数与代数对应</span>
+              </h3>
+              <span class="work-date">2026.07 – 09</span>
+            </div>
+            <p class="work-meta">
+              <span data-lang="en">Expository Project · Advised by Wei He</span>
+              <span data-lang="zh">学科训练 · 指导教师：何伟</span>
+            </p>
+            <p class="work-desc" data-lang="en">
+              Combined Weil's theorem for smooth projective curves with Tate's isogeny theorem to show that the Cesàro mean of products of normalized point-count errors of two curves equals the rank of the base-field homomorphism group between their Jacobians. Delivered two seminar talks on the proofs of both theorems and wrote an English expository note connecting common Frobenius eigenvalues with homomorphism ranks.
+            </p>
+            <p class="work-desc" data-lang="zh">
+              结合有限域上光滑射影曲线的 Weil 定理与 Tate 同源定理，推导出两条曲线归一化点数误差乘积的 Cesàro 平均等于其 Jacobian 在基域上同态群的秩。在讨论班中主讲了两次（Weil 定理证明与 Tate 同源定理证明概要），并整理了一份英文笔记说明 Frobenius 共同特征值与同态群秩的联系。
+            </p>
+          </article>
+
+          <!-- Work 3 -->
+          <article class="work-item">
+            <div class="work-header">
+              <h3 class="work-title">
+                <span data-lang="en">Multiscale Dynamics of Langton's Ant Variants</span>
+                <span data-lang="zh">兰顿蚂蚁的多尺度动力学</span>
+              </h3>
+              <span class="work-date">2026.09</span>
+            </div>
+            <p class="work-meta">
+              <span data-lang="en">Independent Exploration</span>
+              <span data-lang="zh">个人探索</span>
+            </p>
+            <p class="work-desc" data-lang="en">
+              Generalized Langton's ant by decoupling update region, step length, and rotation rules. Derived an interior black-density formula for rotating variants over arbitrary real step lengths from an even-chain conservation law, matching simulations within 0.5 percentage points across rational and irrational axial strides. Scanned 132 axial strides and 21,840 random-initial-state trajectories to map translating highways certified by future-footprint consistency, uncovered an all-white exact return cycle of up to 19.43 million steps, and established exact analytic stride bounds for all-white full cycles.
+            </p>
+            <p class="work-desc" data-lang="zh">
+              把经典兰顿蚂蚁的读写范围、步长与旋转方式拆开控制，做了一组多尺度推广。由偶数链守恒律导出旋转规则在任意实步长下的内部黑格密度公式，在有理与无理轴向步长上实测偏差均在 0.5 个百分点以内；对 132 个轴向步长、21,840 条随机初态轨迹开展扫描，绘出经未来足迹证书核验的永久公路相图，发现了最长 1,943 万步的全白自动归零周期，并给出全白完整周期的解析步长上界。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          <span data-lang="en">Background</span>
+          <span data-lang="zh">背景</span>
+        </h2>
+
+        <ul class="timeline">
+          <li>
+            <span class="timeline-date">2022 – 2028</span>
+            <div class="timeline-body">
+              <span data-lang="en"><strong>Xi'an Jiaotong University</strong> — B.S. in Mathematics and Applied Mathematics (expected), Mathematics Experimental Class; entered via the Youth Program.</span>
+              <span data-lang="zh"><strong>西安交通大学</strong> — 数学与应用数学本科（预计 2028 年毕业），数学试验班，2022 年少年班入学。</span>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-date">2026.07 – 08</span>
+            <div class="timeline-body">
+              <span data-lang="en"><strong>CAS &amp; Peking University</strong> — Six-week Summer School in Algebra and Number Theory (Tate's thesis, representations of compact groups, algebraic geometry).</span>
+              <span data-lang="zh"><strong>中国科学院 · 北京大学</strong> — 代数与数论暑期学校（六周），学习 Tate 博士论文、紧群表示论与 Hartshorne 代数几何。</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- TAB 2: MISC / SIDE EXPLORATIONS -->
+    <main id="tab-misc" class="tab-panel" hidden>
+      <section class="misc-intro">
+        <h1 class="page-title">
+          <span data-lang="en">Misc</span>
+          <span data-lang="zh">闲作</span>
+        </h1>
+        <p data-lang="en">
+          In my spare time, I occasionally tinker with small visual geometry ideas and rule-based puzzle prototypes.
+        </p>
+        <p data-lang="zh">
+          课余偶尔会做一些和几何视角、规则解谜相关的小原型。
+        </p>
+      </section>
+
+      <div class="misc-list">
+        <article class="misc-item">
+          <div class="work-header">
+            <h3 class="work-title">
+              <span data-lang="en">Escher's Dreams</span>
+              <span data-lang="zh">Escher's Dreams（时空切片动画）</span>
+            </h3>
+            <span class="misc-tag">C(T, X, Y)</span>
+          </div>
+          <p class="work-desc" data-lang="en">
+            Treating an animation as a 3D spacetime color field whose 2D slices read as two different scenes under time reversal, spatial axis swaps, or time–space exchange.
+          </p>
+          <p class="work-desc" data-lang="zh">
+            把一段动画看作三维时空里的颜色场，沿着时间反演、空间换轴或时空互换等不同切面去读，让同一份素材在两种视角下讲出不同的画面。
+          </p>
+        </article>
+
+        <article class="misc-item">
+          <div class="work-header">
+            <h3 class="work-title">
+              <span data-lang="en">SquishZi</span>
+              <span data-lang="zh">SquishZi（汉字推箱解谜）</span>
+            </h3>
+            <span class="misc-tag">Puzzle</span>
+          </div>
+          <p class="work-desc" data-lang="en">
+            A grid-based puzzle prototype built around Chinese character composition, where combining characters directly rewrites the rules on the board.
+          </p>
+          <p class="work-desc" data-lang="zh">
+            把汉字的二维偏旁组合和推箱子规则结合起来的小型解谜原型，尝试让字的拼接本身改写场上规则。
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>
+        <span data-lang="en">© 2026 Yujie Pu</span>
+        <span data-lang="zh">© 2026 浦钰杰</span>
+      </span>
+      <span class="footer-note">
+        <span data-lang="en">Last updated Dec 2026</span>
+        <span data-lang="zh">更新于 2026 年 12 月</span>
+      </span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
